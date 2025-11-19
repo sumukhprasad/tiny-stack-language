@@ -141,13 +141,15 @@ node *parse_logic_and() {
 node *parse_equality() {
 	node *left = parse_relational();
 
-	while (current.type == tok_eq) {
+	while (current.type == tok_eq || current.type == tok_neq) {
 		token_type op = current.type;
 		advance();
-
 		node *right = parse_relational();
 
-		if (op == tok_eq)  left = make_binary(OP_EQ, left, right);
+		if (op == tok_eq)
+			left = make_binary(OP_EQ, left, right);
+		else
+			left = make_binary(OP_NEQ, left, right);
 	}
 
 	return left;
