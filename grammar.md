@@ -17,7 +17,7 @@ stack_statement   -> "push" expression ";"
 
 if_statement      -> "if" "(" expression ")" block
 for_statement     -> "for" "(" expression ")" block
-while_statement     -> "while" "(" expression ")" block
+while_statement   -> "while" "(" expression ")" block
 
 block             -> "{" statement* "}"
 
