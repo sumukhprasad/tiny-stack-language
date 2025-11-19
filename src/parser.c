@@ -184,7 +184,7 @@ node *parse_add() {
 node *parse_mul() {
 	node *left = parse_unary();
 
-	while (current.type == tok_star || current.type == tok_slash) {
+	while (current.type == tok_star || current.type == tok_slash || current.type == tok_caret) {
 		token_type op = current.type;
 		advance();
 
