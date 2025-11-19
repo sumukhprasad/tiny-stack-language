@@ -1,0 +1,224 @@
+#include "../include/lexer.h"
+#include "../include/parser.h"
+#include "../include/ast.h"
+
+static token current;
+
+static void advance() {
+	current = next_token();
+}
+
+static int match(token_type t) {
+	if (current.type == t) {
+		advance();
+		return 1;
+	}
+	return 0;
+}
+
+static void expect(token_type t) {
+	if (!match(t)) {
+		printf("parse error: expected token %d\n", t);
+		exit(1);
+	}
+}
+
+
+
+
+node *parse_program() {
+	advance(); // load first token, then proceed
+	node *block = make_block();
+
+	while (current.type != tok_eof) {
+		block_add(block, parse_statement());
+	}
+
+	return block;
+}
+
+
+node *parse_statement() {
+	if (match(tok_push)) {
+		node *expr = parse_expression();
+		expect(tok_semicolon);
+		return make_unary(AST_PUSH, expr);
+	}
+
+	if (match(tok_pop)) {
+		expect(tok_semicolon);
+		return make_op(AST_POP);
+	}
+
+	if (match(tok_peek)) {
+		expect(tok_semicolon);
+		return make_op(AST_PEEK);
+	}
+
+	if (match(tok_sanitize)) {
+		expect(tok_semicolon);
+		return make_op(AST_SANITIZE);
+	}
+
+	if (match(tok_if)) return parse_if();
+	if (match(tok_for)) return parse_for();
+
+	// fallback, treat as expression statement
+	node *expr = parse_expression();
+	expect(tok_semicolon);
+	return expr;
+}
+
+
+node *parse_expression() { return parse_implication(); }
+
+node *parse_implication() {
+	node *left = parse_logic_or();
+
+	while (current.type == tok_imply || current.type == tok_nimply) {
+		token_type op = current.type;
+		advance();
+
+		node *right = parse_logic_or();
+
+		if (op == tok_imply)
+			left = make_binary(AST_IMPLY, left, right);
+		else
+			left = make_binary(AST_NIMPLY, left, right);
+	}
+
+	return left;
+}
+
+node *parse_logic_or() {
+	node *left = parse_logic_and();
+
+	while (current.type == tok_or || current.type == tok_xor) {
+		token_type op = current.type;
+		advance();
+
+		node *right = parse_logic_and();
+
+		left = make_binary(AST_BINARY, left, right);
+	}
+
+	return left;
+}
+
+node *parse_logic_and() {
+	node *left = parse_equality();
+
+	while (current.type == tok_and) {
+		token_type op = current.type;
+		advance();
+
+		node *right = parse_equality();
+
+		left = make_binary(AST_BINARY, left, right);
+	}
+
+	return left;
+}
+node *parse_equality() {
+	node *left = parse_relational();
+
+	while (current.type == tok_eq) {
+		token_type op = current.type;
+		advance();
+
+		node *right = parse_relational();
+
+		left = make_binary(AST_BINARY, left, right);
+	}
+
+	return left;
+}
+node *parse_relational() {
+	node *left = parse_add();
+
+	while (current.type == tok_gt || current.type == tok_lt || current.type == tok_ge || current.type == tok_le) {
+		token_type op = current.type;
+		advance();
+
+		node *right = parse_add();
+
+		left = make_binary(AST_BINARY, left, right);
+	}
+
+	return left;
+}
+
+node *parse_add() {
+	node *left = parse_mul();
+
+	while (current.type == tok_plus || current.type == tok_minus) {
+		token_type op = current.type;
+		advance();
+
+		node *right = parse_mul();
+
+		left = make_binary(AST_BINARY, left, right);
+	}
+
+	return left;
+}
+
+node *parse_mul() {
+	node *left = parse_unary();
+
+	while (current.type == tok_star || current.type == tok_slash) {
+		token_type op = current.type;
+		advance();
+
+		node *right = parse_unary();
+
+		left = make_binary(AST_BINARY, left, right);
+	}
+
+	return left;
+}
+
+node *parse_unary() {
+
+	// logical NOT
+	if (current.type == tok_not) {
+		advance();
+		node *expr = parse_unary();
+		return make_unary(AST_UNARY_NOT, expr);
+	}
+
+	// unary minus
+	if (current.type == tok_minus) {
+		advance();
+		node *expr = parse_unary();
+		return make_unary(AST_UNARY_NEGATE, expr);
+	}
+
+	return parse_primary();
+}
+
+
+node *parse_primary() {
+
+	// numbers (literal)
+	if (current.type == tok_number) {
+		node *n = make_number(current.value);
+		advance();
+		return n;
+	}
+
+	// parenthesized expression: ( expr )
+	if (current.type == tok_lparen) {
+		advance();
+		node *expr = parse_expression();
+		if (!match(tok_rparen)) {
+			printf("parse error: expected ')'\n");
+			exit(1);
+		}
+		return expr;
+	}
+
+	// fallback: error
+	printf("parse error: unexpected token in primary: %d\n", current.type);
+	exit(1);
+}

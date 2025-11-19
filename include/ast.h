@@ -1,0 +1,54 @@
+#pragma once
+
+typedef enum {
+	// literals
+	AST_NUMBER,
+
+	// stack ops
+	AST_PUSH,
+	AST_POP,
+	AST_PEEK,
+	AST_SANITIZE,
+
+	// expressions
+	AST_IMPLY,
+	AST_NIMPLY,
+	AST_BINARY,
+	AST_UNARY_NOT,
+	AST_UNARY_NEGATE,
+
+	// control flow
+	AST_IF,
+	AST_FOR,
+
+	// blocks / sequences
+	AST_BLOCK,
+
+} ast_type;
+
+typedef struct node {
+	ast_type type;
+
+	// for numbers
+	int value;
+
+	// unary op
+	struct node *child;
+
+	// binary op
+	struct node *left;
+	struct node *right;
+
+	// for blocks
+	struct node **stmts;
+	int stmt_count;
+
+} node;
+
+// constructors
+node *make_number(int v);
+node *make_unary(ast_type t, node *child);
+node *make_binary(ast_type t, node *l, node *r);
+node *make_op(ast_type t);	 // for pop, peek, sanitize
+node *make_block();
+void   block_add(node *block, node *stmt);
