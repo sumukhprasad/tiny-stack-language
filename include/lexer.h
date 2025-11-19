@@ -46,6 +46,9 @@ typedef enum {
 	tok_xor,
 	tok_imply,
 	tok_nimply,
+	tok_vssize,
+	tok_vpeek,
+	tok_vempty,
 
 	// control
 	tok_if,
@@ -66,10 +69,10 @@ typedef enum {
 } token_type;
 
 typedef struct {
-    token_type type;
-    int value;        // only for tok_number,	
-    const char *start;
-    int length;
+	token_type type;
+	int value; // only for tok_number,	
+	const char *start;
+	int length;
 } token;
 
 

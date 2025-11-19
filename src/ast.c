@@ -61,7 +61,11 @@ void print_ast(node *n, int indent) {
 		case AST_NUMBER:
 			printf("NUMBER(%d)\n", n->value);
 			return;
-
+			
+		case AST_VPEEK:   printf("vpeek\n"); return;
+		case AST_VSSIZE:  printf("vssize\n"); return;
+		case AST_VEMPTY:  printf("vempty\n"); return;
+		
 		case AST_PUSH:
 			printf("PUSH\n");
 			print_ast(n->child, indent+1);

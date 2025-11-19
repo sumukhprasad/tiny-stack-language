@@ -1,9 +1,6 @@
 # TSL Grammar Definition
 
 
-
-
-
 ```
 program           -> statement* EOF
 
@@ -35,4 +32,13 @@ unary             -> ("not" | "-") unary
 
 primary           -> NUMBER
                      | "(" expr ")"
+```
+
+
+Literals available for use in expressions --
+
+```
+vpeek             -> value if peek is evaluated then
+vssize            -> current size of stack
+vempty            -> boolean, is the stack empty
 ```

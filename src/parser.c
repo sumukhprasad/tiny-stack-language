@@ -233,6 +233,21 @@ node *parse_primary() {
 		advance();
 		return n;
 	}
+	
+	if (current.type == tok_vpeek) {
+		advance();
+		return make_op(AST_VPEEK);
+	}
+
+	if (current.type == tok_vssize) {
+		advance();
+		return make_op(AST_VSSIZE);
+	}
+
+	if (current.type == tok_vempty) {
+		advance();
+		return make_op(AST_VEMPTY);
+	}
 
 	// parenthesized expression: ( expr )
 	if (current.type == tok_lparen) {

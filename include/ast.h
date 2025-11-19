@@ -16,6 +16,9 @@ typedef enum {
 	AST_BINARY,
 	AST_UNARY_NOT,
 	AST_UNARY_NEGATE,
+	AST_VPEEK,
+	AST_VSSIZE,
+	AST_VEMPTY,
 
 	// control flow
 	AST_IF,
@@ -28,20 +31,20 @@ typedef enum {
 } ast_type;
 
 typedef enum {
-    OP_ADD,
-    OP_SUB,
-    OP_MUL,
-    OP_DIV,
-    OP_POW,
-    OP_LT,
-    OP_GT,
-    OP_LE,
-    OP_GE,
-    OP_EQ,
-    OP_NEQ,
-    OP_AND,
-    OP_OR,
-    OP_XOR
+	OP_ADD,
+	OP_SUB,
+	OP_MUL,
+	OP_DIV,
+	OP_POW,
+	OP_LT,
+	OP_GT,
+	OP_LE,
+	OP_GE,
+	OP_EQ,
+	OP_NEQ,
+	OP_AND,
+	OP_OR,
+	OP_XOR
 } op_type;
 
 typedef struct node {

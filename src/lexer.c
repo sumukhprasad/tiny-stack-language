@@ -103,6 +103,10 @@ static token identifier() {
 	if (strncmp(start, "xor", len) == 0 && len == 3) return make_token(tok_xor, start, len);
 	if (strncmp(start, "imply", len) == 0 && len == 5) return make_token(tok_imply, start, len);
 	if (strncmp(start, "nimply", len) == 0 && len == 6) return make_token(tok_nimply, start, len);
+	
+	if (strncmp(start, "vpeek", len) == 0 && len == 5) return make_token(tok_vpeek, start, len);
+	if (strncmp(start, "vssize", len) == 0 && len == 6) return make_token(tok_vssize, start, len);
+	if (strncmp(start, "vempty", len) == 0 && len == 6) return make_token(tok_vempty, start, len);
 
 	return make_token(tok_error, start, len);
 }

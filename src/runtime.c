@@ -23,6 +23,15 @@ static int eval(node *n) {
 		case AST_UNARY_NOT:
 			return !truthy(eval(n->child));
 
+		case AST_VPEEK:
+			return stack_peek();
+
+		case AST_VSSIZE:
+			return stack_size();
+
+		case AST_VEMPTY:
+			return stack_size()==0 ? 1 : 0;
+
 		case AST_BINARY: {
 			int l = eval(n->left);
 			int r = eval(n->right);

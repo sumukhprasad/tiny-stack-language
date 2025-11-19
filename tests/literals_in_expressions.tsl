@@ -1,0 +1,13 @@
+if (vempty) {
+    push 1;
+}
+
+push (vpeek + 5);
+
+push (vssize > 10);
+
+peek;
+pop;
+peek;
+pop;
+peek;
