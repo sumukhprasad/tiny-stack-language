@@ -1,3 +1,8 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+
 #include "../include/lexer.h"
 #include "../include/parser.h"
 #include "../include/ast.h"
@@ -23,9 +28,6 @@ static void expect(token_type t) {
 	}
 }
 
-
-
-
 node *parse_program() {
 	advance(); // load first token, then proceed
 	node *block = make_block();
@@ -39,34 +41,50 @@ node *parse_program() {
 
 
 node *parse_statement() {
+	// push
 	if (match(tok_push)) {
 		node *expr = parse_expression();
 		expect(tok_semicolon);
 		return make_unary(AST_PUSH, expr);
 	}
 
+	// pop
 	if (match(tok_pop)) {
 		expect(tok_semicolon);
 		return make_op(AST_POP);
 	}
 
+	// peek
 	if (match(tok_peek)) {
 		expect(tok_semicolon);
 		return make_op(AST_PEEK);
 	}
 
+	// sanitize
 	if (match(tok_sanitize)) {
 		expect(tok_semicolon);
 		return make_op(AST_SANITIZE);
 	}
 
-	if (match(tok_if)) return parse_if();
-	if (match(tok_for)) return parse_for();
+	// if
+	if (match(tok_if)) {
+		return parse_if();
+	}
 
-	// fallback, treat as expression statement
+	// for
+	if (match(tok_for)) {
+		return parse_for();
+	}
+
+	// block
+	if (match(tok_lbrace)) {
+		return parse_block();
+	}
+
+	// fallback: expression statement
 	node *expr = parse_expression();
 	expect(tok_semicolon);
-	return expr;
+	return make_unary(AST_EXPR_STMT, expr);
 }
 
 
@@ -221,4 +239,50 @@ node *parse_primary() {
 	// fallback: error
 	printf("parse error: unexpected token in primary: %d\n", current.type);
 	exit(1);
+}
+
+
+node *parse_block() {
+	node *b = make_block();
+
+	while (current.type != tok_rbrace && current.type != tok_eof) {
+		block_add(b, parse_statement());
+	}
+
+	expect(tok_rbrace);
+	return b;
+}
+
+
+node *parse_if() {
+	expect(tok_lparen);
+	node *cond = parse_expression();
+	expect(tok_rparen);
+
+	expect(tok_lbrace);
+	node *body = parse_block();
+
+	node *n = calloc(1, sizeof(node));
+	n->type = AST_IF;
+	n->left = cond;
+	n->right = body;
+
+	return n;
+}
+
+
+node *parse_for() {
+	expect(tok_lparen);
+	node *count = parse_expression();
+	expect(tok_rparen);
+
+	expect(tok_lbrace);
+	node *body = parse_block();
+
+	node *n = calloc(1, sizeof(node));
+	n->type = AST_FOR;
+	n->left = count;
+	n->right = body;
+
+	return n;
 }

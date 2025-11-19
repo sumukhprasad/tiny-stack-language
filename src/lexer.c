@@ -100,9 +100,9 @@ static token identifier() {
 	if (strncmp(start, "not", len) == 0 && len == 3) return make_token(tok_not, start, len);
 	if (strncmp(start, "and", len) == 0 && len == 3) return make_token(tok_and, start, len);
 	if (strncmp(start, "or", len) == 0 && len == 2) return make_token(tok_or, start, len);
-	if (strncmp(start, "xor", len) == 3) return make_token(tok_xor, start, len);
-	if (strncmp(start, "imply", len) == 5) return make_token(tok_imply, start, len);
-	if (strncmp(start, "nimply", len) == 6) return make_token(tok_nimply, start, len);
+	if (strncmp(start, "xor", len) == 0 && len == 3) return make_token(tok_xor, start, len);
+	if (strncmp(start, "imply", len) == 0 && len == 5) return make_token(tok_imply, start, len);
+	if (strncmp(start, "nimply", len) == 0 && len == 6) return make_token(tok_nimply, start, len);
 
 	return make_token(tok_error, start, len);
 }
@@ -112,7 +112,6 @@ token next_token() {
 		return make_token(tok_eof, cur, 0);
 	}
 	skip_ws();
-
 	char c = advance();
 	switch (c) {
 		case '{': return make_token(tok_lbrace, cur-1, 1);

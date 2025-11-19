@@ -23,6 +23,7 @@ typedef enum {
 
 	// blocks / sequences
 	AST_BLOCK,
+	AST_EXPR_STMT,
 
 } ast_type;
 
@@ -51,4 +52,5 @@ node *make_unary(ast_type t, node *child);
 node *make_binary(ast_type t, node *l, node *r);
 node *make_op(ast_type t);	 // for pop, peek, sanitize
 node *make_block();
-void   block_add(node *block, node *stmt);
+void block_add(node *block, node *stmt);
+void print_ast(node *n, int indent);
