@@ -12,10 +12,10 @@ statement         -> stack_statement ";"
 		           | for_statement
 		           | expression ";"
 
-stack_statement   -> "push" expr
-                     | "pop"
-                     | "peek"
-                     | "sanitize"
+stack_statement   -> "push" expr ";"
+                     | "pop" ";"
+                     | "peek" ";"
+                     | "sanitize" ";"
 
 if_statament      -> "if" "(" expression ")" block
 for_statament     -> "for" "(" expression ")" block
