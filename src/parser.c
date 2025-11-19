@@ -75,6 +75,11 @@ node *parse_statement() {
 	if (match(tok_for)) {
 		return parse_for();
 	}
+	
+	// while
+	if (match(tok_while)) {
+		return parse_while();
+	}
 
 	// block
 	if (match(tok_lbrace)) {
@@ -306,6 +311,22 @@ node *parse_for() {
 	node *n = calloc(1, sizeof(node));
 	n->type = AST_FOR;
 	n->left = count;
+	n->right = body;
+
+	return n;
+}
+
+node *parse_while() {
+	expect(tok_lparen);
+	node *condition = parse_expression();
+	expect(tok_rparen);
+
+	expect(tok_lbrace);
+	node *body = parse_block();
+
+	node *n = calloc(1, sizeof(node));
+	n->type = AST_WHILE;
+	n->left = condition;
 	n->right = body;
 
 	return n;

@@ -7,15 +7,17 @@ program           -> statement* EOF
 statement         -> stack_statement ";"
                      | if_statement
 		           | for_statement
+		           | while_statement
 		           | expression ";"
 
-stack_statement   -> "push" expr ";"
+stack_statement   -> "push" expression ";"
                      | "pop" ";"
                      | "peek" ";"
                      | "sanitize" ";"
 
-if_statament      -> "if" "(" expression ")" block
-for_statament     -> "for" "(" expression ")" block
+if_statement      -> "if" "(" expression ")" block
+for_statement     -> "for" "(" expression ")" block
+while_statement     -> "while" "(" expression ")" block
 
 block             -> "{" statement* "}"
 
@@ -31,7 +33,7 @@ unary             -> ("not" | "-") unary
                      | primary
 
 primary           -> NUMBER
-                     | "(" expr ")"
+                     | "(" expression ")"
 ```
 
 

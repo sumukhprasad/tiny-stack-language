@@ -114,7 +114,13 @@ void exec(node *n) {
 				exec_block(n->right);
 			return;
 		}
-
+		
+		case AST_WHILE: {
+			while (eval(n->left))
+				exec_block(n->right);
+			return;
+		}
+		
 		case AST_BLOCK:
 			exec_block(n);
 			return;

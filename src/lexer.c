@@ -96,6 +96,7 @@ static token identifier() {
 
 	if (strncmp(start, "if", len) == 0 && len == 2) return make_token(tok_if, start, len);
 	if (strncmp(start, "for", len) == 0 && len == 3) return make_token(tok_for, start, len);
+	if (strncmp(start, "while", len) == 0 && len == 5) return make_token(tok_while, start, len);
 
 	if (strncmp(start, "not", len) == 0 && len == 3) return make_token(tok_not, start, len);
 	if (strncmp(start, "and", len) == 0 && len == 3) return make_token(tok_and, start, len);
@@ -112,10 +113,10 @@ static token identifier() {
 }
 
 token next_token() {
+	skip_ws();
 	if (*cur == '\0') {
 		return make_token(tok_eof, cur, 0);
 	}
-	skip_ws();
 	char c = advance();
 	switch (c) {
 		case '{': return make_token(tok_lbrace, cur-1, 1);

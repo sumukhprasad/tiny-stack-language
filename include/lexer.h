@@ -8,7 +8,7 @@ stack operations -- push, pop, peek, sanitize
 relational operations -- <, >, ==, <>, <=, >=
 logical operations -- not, and, or, xor, imply, nimply
 arithmetic operators -- +, -, *, /, ^
-control -- if, for
+control -- if, for, while
 symbols -- lbrace, rbrace, lbrack, rbrack, lsquare, rsquare
 
 */
@@ -53,6 +53,7 @@ typedef enum {
 	// control
 	tok_if,
 	tok_for,
+	tok_while,
 
 	// {} [] () ;
 	tok_lbrace,

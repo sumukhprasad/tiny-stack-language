@@ -23,6 +23,7 @@ typedef enum {
 	// control flow
 	AST_IF,
 	AST_FOR,
+	AST_WHILE,
 
 	// blocks / sequences
 	AST_BLOCK,

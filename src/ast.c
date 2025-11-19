@@ -127,6 +127,14 @@ void print_ast(node *n, int indent) {
 			print_ast(n->right, indent+2);
 			return;
 
+		case AST_WHILE:
+			printf("WHILE\n");
+			pad(indent+1); printf("condition:\n");
+			print_ast(n->left, indent+2);
+			pad(indent+1); printf("body:\n");
+			print_ast(n->right, indent+2);
+			return;
+
 		case AST_BLOCK:
 			printf("BLOCK\n");
 			for (int i = 0; i < n->stmt_count; i++)

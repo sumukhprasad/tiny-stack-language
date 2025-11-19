@@ -7,6 +7,7 @@ node *parse_statement();
 node *parse_block();
 node *parse_if();
 node *parse_for();
+node *parse_while();
 
 // expressions
 node *parse_expression();

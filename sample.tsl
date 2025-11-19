@@ -1,0 +1,10 @@
+while (vssize < 10) {
+	push vssize;
+}
+
+peek;
+
+for (vssize-1) {
+	pop;
+	peek;
+}
