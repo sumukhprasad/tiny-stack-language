@@ -1,0 +1,9 @@
+push 5;
+push 10;
+if (5 < 10) {
+    push 999;
+}
+for (3) {
+    pop;
+}
+sanitize;
