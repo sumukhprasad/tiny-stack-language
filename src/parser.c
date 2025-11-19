@@ -117,7 +117,8 @@ node *parse_logic_or() {
 
 		node *right = parse_logic_and();
 
-		left = make_binary(AST_BINARY, left, right);
+		if (op == tok_or) left = make_binary(OP_OR, left, right);
+		else left = make_binary(OP_XOR, left, right);
 	}
 
 	return left;
@@ -132,7 +133,7 @@ node *parse_logic_and() {
 
 		node *right = parse_equality();
 
-		left = make_binary(AST_BINARY, left, right);
+		left = make_binary(OP_AND, left, right);
 	}
 
 	return left;
@@ -146,7 +147,7 @@ node *parse_equality() {
 
 		node *right = parse_relational();
 
-		left = make_binary(AST_BINARY, left, right);
+		if (op == tok_eq)  left = make_binary(OP_EQ, left, right);
 	}
 
 	return left;
@@ -160,7 +161,10 @@ node *parse_relational() {
 
 		node *right = parse_add();
 
-		left = make_binary(AST_BINARY, left, right);
+		if (op == tok_lt)  left = make_binary(OP_LT, left, right);
+		if (op == tok_gt)  left = make_binary(OP_GT, left, right);
+		if (op == tok_le)  left = make_binary(OP_LE, left, right);
+		if (op == tok_ge)  left = make_binary(OP_GE, left, right);
 	}
 
 	return left;
@@ -175,7 +179,8 @@ node *parse_add() {
 
 		node *right = parse_mul();
 
-		left = make_binary(AST_BINARY, left, right);
+		if (op == tok_plus) left = make_binary(OP_ADD, left, right);
+		else left = make_binary(OP_SUB, left, right);
 	}
 
 	return left;
@@ -190,7 +195,9 @@ node *parse_mul() {
 
 		node *right = parse_unary();
 
-		left = make_binary(AST_BINARY, left, right);
+		if (op == tok_star) left = make_binary(OP_MUL, left, right);
+		else if (op == tok_caret) left = make_binary(OP_POW, left, right);
+		else left = make_binary(OP_DIV, left, right);
 	}
 
 	return left;

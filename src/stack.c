@@ -16,7 +16,7 @@ void stack_push(int v) {
 		printf("runtime error: stack overflow (max elements 1024)");
 		exit(-1);
 	}
-	stack[top++]=v;
+	stk[top++]=v;
 }
 
 int  stack_pop() {

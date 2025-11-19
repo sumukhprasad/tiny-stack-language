@@ -16,11 +16,12 @@ node *make_unary(ast_type t, node *child) {
 	return n;
 }
 
-node *make_binary(ast_type t, node *l, node *r) {
+node *make_binary(op_type op, node *l, node *r) {
 	node *n = calloc(1, sizeof(node));
-	n->type = t;
+	n->type = AST_BINARY;
 	n->left = l;
 	n->right = r;
+	n->op = op;
 	return n;
 }
 

@@ -6,6 +6,8 @@
 #include "../include/lexer.h"
 #include "../include/ast.h"
 #include "../include/parser.h"
+#include "../include/stack.h"
+#include "../include/runtime.h"
 
 int main(int argc, char **argv) {
 	if (argc<2) { printf("not enough arguments\n"); exit(-1); }
@@ -18,9 +20,12 @@ int main(int argc, char **argv) {
 	
 	char *source = read_file(argv[1]);
 	if (source==NULL) { exit(-1); }
+	
 	init_lexer(source);
-	node *prog = parse_program();
-	print_ast(prog, 0);
+	node *program = parse_program();
+
+	stack_init();
+	exec(program);
 
 	exit(0);
 }
