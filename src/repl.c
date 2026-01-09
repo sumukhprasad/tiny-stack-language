@@ -29,6 +29,8 @@ void initiate_repl() {
 		if (strcmp(s, "quit")==0) {free(prog); printf("Freed memory, exiting.\n"); break;}
 		
 		else if (strcmp(s, "run\n")==0) {
+			printf("progam:\n%s\n", prog);
+			
 			init_lexer(prog);
 			node *program = parse_program();
 
@@ -44,9 +46,6 @@ void initiate_repl() {
 		char* prog_c = concat(prog, s);
 		strcpy(prog, prog_c);
 		free(prog_c);
-		
-		printf("input: %s\n", s);
-		printf("prog: %s\n", prog);
 	}
 }
 
