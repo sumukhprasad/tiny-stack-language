@@ -8,12 +8,22 @@
 #include "../include/parser.h"
 #include "../include/stack.h"
 #include "../include/runtime.h"
+#include "../include/repl.h"
 
 int main(int argc, char **argv) {
 	if (argc<2) { printf("not enough arguments\n"); exit(-1); }
 	
 	if (strcmp("--modetest", argv[1]) == 0) {
 		test_lexer();
+		exit(1);
+	}
+	
+	if (strcmp("--repl", argv[1]) == 0) {
+		printf("Tiny Stack Language, REPL Shell\n");
+		printf("-------------------------------\n");
+		
+		initiate_repl();
+		
 		exit(1);
 	}
 	

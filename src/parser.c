@@ -323,7 +323,7 @@ node *parse_primary() {
 	}
 
 	// fallback: error
-	printf("parse error: unexpected token in primary: %d\n", current.type);
+	printf("parse error: unexpected token in primary: %s\n", token_type_lit[current.type]);
 	exit(1);
 }
 
