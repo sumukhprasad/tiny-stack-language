@@ -19,7 +19,7 @@ int main(int argc, char **argv) {
 	
 	
 	char *source = read_file(argv[1]);
-	if (source==NULL) { exit(-1); }
+	if (source==NULL) { printf("cannot find file with name %s, check if file exists\n", source); exit(-1); }
 	
 	init_lexer(source);
 	node *program = parse_program();

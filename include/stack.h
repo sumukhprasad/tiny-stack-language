@@ -1,3 +1,5 @@
+#pragma once
+
 void stack_init();
 void stack_push(int v);
 int  stack_pop();

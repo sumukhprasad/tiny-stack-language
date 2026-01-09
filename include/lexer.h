@@ -12,6 +12,7 @@ control -- if, for, while
 symbols -- lbrace, rbrace, lbrack, rbrack, lsquare, rsquare
 
 */
+#pragma once
 
 typedef enum {
 

@@ -1,3 +1,4 @@
+#pragma once
 #include "ast.h"
 
 node *parse_program();

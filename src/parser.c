@@ -9,6 +9,63 @@
 
 static token current;
 
+static char * token_type_lit[] = {
+
+	// number literal
+	"number",
+
+	// stack operations
+	"push",
+	"pop",
+	"peek",
+	"sanitize",
+
+	// relational operations
+	"<",
+	">",
+	"==",
+	"<>",
+	"<=",
+	">=",
+
+	// arithmetic operations
+	"+",
+	"-",
+	"*",
+	"/",
+	"^",
+
+	// logical operators
+	"not",
+	"and",
+	"or",
+	"xor",
+	"imply",
+	"nimply",
+	"vssize",
+	"vpeek",
+	"vempty",
+
+	// control
+	"if",
+	"for",
+	"while",
+
+	// {} [] () ;
+	"{",
+	"}",
+	"(",
+	")",
+	"[",
+	"]",
+	";",
+
+	// misc
+	"eof",
+	"error"
+};
+
+
 static void advance() {
 	current = next_token();
 }
@@ -23,7 +80,7 @@ static int match(token_type t) {
 
 static void expect(token_type t) {
 	if (!match(t)) {
-		printf("parse error: expected token %d\n", t);
+		printf("parse error: expected token: %s\n", token_type_lit[t]);
 		exit(1);
 	}
 }
